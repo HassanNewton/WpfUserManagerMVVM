@@ -1,0 +1,32 @@
+<Window
+    x:Class="WpfUserManagerMVVM.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="MainWindow"
+    Width="400"
+    Height="250">
+    <StackPanel Margin="20">
+        <TextBlock FontWeight="Bold" Text="Inloggad användare:" />
+        <TextBlock Text="{Binding UserManager.CurrentUser.DisplayName}" />
+
+        <TextBlock
+            Margin="0,10,0,0"
+            FontWeight="Bold"
+            Text="Roll:" />
+        <TextBlock Text="{Binding UserManager.CurrentUser.Role}" />
+
+        <TextBlock
+            Margin="0,10,0,0"
+            FontWeight="Bold"
+            Text="Status:" />
+        <TextBlock Text="{Binding UserManager.IsAuthenticated}" />
+
+        <!--  🔸 Knappen är kopplad till Command i ViewModel  -->
+        <Button
+            Margin="0,20,0,0"
+            Command="{Binding LogoutCommand}"
+            Content="Logga ut" />
+    </StackPanel>
+
+
+</Window>
